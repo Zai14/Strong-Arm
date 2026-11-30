@@ -29,6 +29,21 @@ import {
   Lightbulb,
   Send,
   Target,
+  XCircle,
+  Calculator,
+  Apple,
+  Backpack,
+  HeartPulse,
+  CalendarDays,
+  HelpCircle,
+  CreditCard,
+  Droplets,
+  Shirt,
+  Footprints,
+  Bath,
+  Sparkles,
+  Lock,
+  type LucideIcon,
 } from "lucide-react";
 
 function useTheme() {
@@ -464,15 +479,21 @@ const NUTRITION_TIPS = [
   },
 ];
 
-const WHAT_TO_BRING = [
-  { item: "Valid ID & Membership Card", icon: "🆔", description: "For check-in and facility access" },
-  { item: "Water Bottle", icon: "💧", description: "Stay hydrated during workouts (2-3 liters)" },
-  { item: "Workout Clothes", icon: "👕", description: "Comfortable, breathable athletic wear" },
-  { item: "Sports Shoes", icon: "👟", description: "Supportive cross-training or running shoes" },
-  { item: "Towel", icon: "🧴", description: "To wipe down machines and dry sweat" },
-  { item: "Deodorant & Hygiene", icon: "🚿", description: "Post-workout freshness (optional shower)" },
-  { item: "Phone (Optional)", icon: "📱", description: "For tracking workouts or music" },
-  { item: "Small Lock", icon: "🔐", description: "For securing personal belongings if needed" },
+interface PackingItem {
+  item: string;
+  Icon: LucideIcon;
+  description: string;
+}
+
+const WHAT_TO_BRING: PackingItem[] = [
+  { item: "Valid ID & Membership Card", Icon: CreditCard, description: "For check-in and facility access" },
+  { item: "Water Bottle", Icon: Droplets, description: "Stay hydrated during workouts (2-3 liters)" },
+  { item: "Workout Clothes", Icon: Shirt, description: "Comfortable, breathable athletic wear" },
+  { item: "Sports Shoes", Icon: Footprints, description: "Supportive cross-training or running shoes" },
+  { item: "Towel", Icon: Bath, description: "To wipe down machines and dry sweat" },
+  { item: "Deodorant & Hygiene", Icon: Sparkles, description: "Post-workout freshness (optional shower)" },
+  { item: "Phone (Optional)", Icon: Smartphone, description: "For tracking workouts or music" },
+  { item: "Small Lock", Icon: Lock, description: "For securing personal belongings if needed" },
 ];
 
 const RECOVERY_STRETCHES = [
@@ -562,7 +583,7 @@ export default function BeginnerGuide() {
       experienced: "Experienced",
     };
 
-    const message = `🏋️ *ORIENTATION BOOKING REQUEST* 🏋️\n\n📋 *MEMBER DETAILS*\n━━━━━━━━━━━━━━━━━━━\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\n\n📅 *PREFERRED DATE*\n━━━━━━━━━━━━━━━━━━━\n${formData.date}\n\n💪 *FITNESS BACKGROUND*\n━━━━━━━━━━━━━━━━━━━\nExperience: ${experienceLevels[formData.experience]}\nGoals: ${formData.goals || "Not specified"}\n\n⏰ *GYM HOURS*\n━━━━━━━━━━━━━━━━━━━\nMonday - Saturday: 6:00 AM - 8:00 PM\nSunday: Closed\nOpens from Fajr Prayer onwards\n\n✨ *FREE ORIENTATION INCLUDES*\n━━━━━━━━━━━━━━━━━━━\n✓ Gym facility tour (30-45 mins)\n✓ Equipment introduction\n✓ Fitness assessment\n✓ Personalized plan overview\n\n📍 Location: Upstairs Best Bakery, Bemina, Srinagar\n\nPlease confirm my orientation appointment. Thank you!`;
+    const message = `🏋️ *ORIENTATION BOOKING REQUEST* 🏋️\n\n📋 *MEMBER DETAILS*\n━━━━━━━━━━━━━━━━━━━\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\n\n📅 *PREFERRED DATE*\n━━━━━━━━━━━━━━━━━━━\n${formData.date}\n\n💪 *FITNESS BACKGROUND*\n━━━━━━━━━━━━━━━━━━━\nExperience: ${experienceLevels[formData.experience]}\nGoals: ${formData.goals || "Not specified"}\n\n⏰ *GYM HOURS*\n━━━━━━━━━━━━━━━━━━━\nMonday - Saturday: 6:00 AM - 10:00 PM\nSunday: Closed\nOpens from Fajr Prayer onwards\n\n✨ *FREE ORIENTATION INCLUDES*\n━━━━━━━━━━━━━━━━━━━\n✓ Gym facility tour (30-45 mins)\n✓ Equipment introduction\n✓ Fitness assessment\n✓ Personalized plan overview\n\n📍 Location: Upstairs Best Bakery, Bemina, Srinagar\n\nPlease confirm my orientation appointment. Thank you!`;
 
     const phoneNumber = "917006324503";
     const encodedMessage = encodeURIComponent(message);
@@ -773,8 +794,8 @@ export default function BeginnerGuide() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              🎯 Your Fitness Journey Starts Here
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <Target className="w-4 h-4" /> Your Fitness Journey Starts Here
             </p>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black leading-tight mb-6 text-white">
               Beginner's Guide to Strong Arm
@@ -884,8 +905,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              💡 Essential Tips
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <Lightbulb className="w-4 h-4" /> Essential Tips
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black mb-6 ${textPrimary}`}>
               First-Timer Tips for Success
@@ -921,8 +942,9 @@ export default function BeginnerGuide() {
                     {tip.description}
                   </p>
                   <div className={`p-3 rounded-lg ${isDark ? "bg-red-500/20" : "bg-red-100/50"}`}>
-                    <p className="text-xs font-semibold text-red-500">
-                      💡 {tip.tip}
+                    <p className="flex items-start gap-1.5 text-xs font-semibold text-red-500">
+                      <Lightbulb className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                      {tip.tip}
                     </p>
                   </div>
                 </motion.div>
@@ -944,8 +966,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              ⚠️ Important
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <ShieldAlert className="w-4 h-4" /> Important
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black mb-6 ${textPrimary}`}>
               Safety Guidelines
@@ -988,7 +1010,7 @@ export default function BeginnerGuide() {
                         transition={{ delay: i * 0.05 }}
                         className="flex gap-3"
                       >
-                        <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <CheckCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
                         <span className={`text-sm ${textSecondary}`}>{rule}</span>
                       </motion.li>
                     ))}
@@ -1012,8 +1034,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              ❌ Avoid These
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <XCircle className="w-4 h-4" /> Avoid These
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black ${textPrimary}`}>
               Common Beginner Mistakes
@@ -1044,7 +1066,7 @@ export default function BeginnerGuide() {
                     </div>
                   </div>
                   <div className="flex gap-3">
-                    <AlertCircle className="w-6 h-6 text-orange-500 flex-shrink-0" />
+                    <AlertCircle className="w-6 h-6 text-red-400 flex-shrink-0" />
                     <div>
                       <p className={`text-sm ${textMuted}`}>
                         <span className="font-semibold">Consequence:</span> {item.consequence}
@@ -1052,7 +1074,7 @@ export default function BeginnerGuide() {
                     </div>
                   </div>
                   <div className="flex gap-3">
-                    <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0" />
+                    <CheckCircle className="w-6 h-6 text-red-500 flex-shrink-0" />
                     <div>
                       <p className={`text-sm ${textSecondary}`}>
                         <span className="font-semibold">Solution:</span> {item.solution}
@@ -1078,8 +1100,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              🏋️ Equipment Guide
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <Dumbbell className="w-4 h-4" /> Equipment Guide
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black ${textPrimary}`}>
               Beginner-Friendly Equipment
@@ -1109,11 +1131,11 @@ export default function BeginnerGuide() {
                     <p className={`text-sm ${textSecondary}`}>{eq.benefits}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-amber-500 uppercase mb-1">Beginner Tip</p>
+                    <p className="text-xs font-semibold text-red-400 uppercase mb-1">Beginner Tip</p>
                     <p className={`text-sm ${textSecondary}`}>{eq.beginner_tip}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-green-500 uppercase mb-1">Recommended Duration</p>
+                    <p className="text-xs font-semibold text-red-400 uppercase mb-1">Recommended Duration</p>
                     <p className={`text-sm ${textSecondary}`}>{eq.time}</p>
                   </div>
                 </div>
@@ -1134,8 +1156,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              🧮 Tools
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <Calculator className="w-4 h-4" /> Tools
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black mb-6 ${textPrimary}`}>
               Fitness Calculators
@@ -1308,10 +1330,10 @@ export default function BeginnerGuide() {
                 <div className="space-y-1">
                   <div className="flex justify-between">
                     <p className={`text-sm font-semibold ${textPrimary}`}>Protein</p>
-                    <p className="text-lg font-black text-green-500">{macros.protein}g</p>
+                    <p className="text-lg font-black text-red-500">{macros.protein}g</p>
                   </div>
                   <div className={`w-full h-2 rounded-full ${isDark ? "bg-white/[0.1]" : "bg-gray-200"}`}>
-                    <div className="w-1/3 h-full bg-green-500 rounded-full"></div>
+                    <div className="w-1/3 h-full bg-red-500 rounded-full"></div>
                   </div>
                   <p className={`text-xs ${textMuted}`}>~{(macros.protein * 4).toFixed(0)} kcal</p>
                 </div>
@@ -1319,10 +1341,10 @@ export default function BeginnerGuide() {
                 <div className="space-y-1">
                   <div className="flex justify-between">
                     <p className={`text-sm font-semibold ${textPrimary}`}>Carbs</p>
-                    <p className="text-lg font-black text-amber-500">{macros.carbs}g</p>
+                    <p className="text-lg font-black text-red-400">{macros.carbs}g</p>
                   </div>
                   <div className={`w-full h-2 rounded-full ${isDark ? "bg-white/[0.1]" : "bg-gray-200"}`}>
-                    <div className="w-2/5 h-full bg-amber-500 rounded-full"></div>
+                    <div className="w-2/5 h-full bg-red-400 rounded-full"></div>
                   </div>
                   <p className={`text-xs ${textMuted}`}>~{(macros.carbs * 4).toFixed(0)} kcal</p>
                 </div>
@@ -1330,17 +1352,18 @@ export default function BeginnerGuide() {
                 <div className="space-y-1">
                   <div className="flex justify-between">
                     <p className={`text-sm font-semibold ${textPrimary}`}>Fats</p>
-                    <p className="text-lg font-black text-blue-500">{macros.fats}g</p>
+                    <p className="text-lg font-black text-red-300">{macros.fats}g</p>
                   </div>
                   <div className={`w-full h-2 rounded-full ${isDark ? "bg-white/[0.1]" : "bg-gray-200"}`}>
-                    <div className="w-1/4 h-full bg-blue-500 rounded-full"></div>
+                    <div className="w-1/4 h-full bg-red-300 rounded-full"></div>
                   </div>
                   <p className={`text-xs ${textMuted}`}>~{(macros.fats * 9).toFixed(0)} kcal</p>
                 </div>
               </div>
 
-              <p className={`text-xs mt-6 p-4 rounded-lg ${isDark ? "bg-white/[0.04]" : "bg-gray-100"} ${textMuted}`}>
-                💡 These are estimates. For personalized nutrition advice, consult our trainers.
+              <p className={`flex items-start gap-2 text-xs mt-6 p-4 rounded-lg ${isDark ? "bg-white/[0.04]" : "bg-gray-100"} ${textMuted}`}>
+                <Lightbulb className="w-4 h-4 shrink-0 mt-0.5" />
+                These are estimates. For personalized nutrition advice, consult our trainers.
               </p>
             </motion.div>
           </div>
@@ -1361,8 +1384,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              💪 Sample Plans
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <Dumbbell className="w-4 h-4" /> Sample Plans
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black mb-6 ${textPrimary}`}>
               Beginner Workout Routines
@@ -1444,8 +1467,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              🥗 Nutrition
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <Apple className="w-4 h-4" /> Nutrition
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black mb-6 ${textPrimary}`}>
               Beginner Nutrition Guide
@@ -1498,8 +1521,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              🎒 Packing List
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <Backpack className="w-4 h-4" /> Packing List
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black mb-6 ${textPrimary}`}>
               What to Bring on Your First Day
@@ -1523,7 +1546,9 @@ export default function BeginnerGuide() {
                     : "bg-white border-gray-200 hover:border-red-300/60 shadow-md"
                 }`}
               >
-                <div className="text-4xl mb-3">{item.icon}</div>
+                <div className="mb-3">
+                  <item.Icon className="w-8 h-8 text-red-500" />
+                </div>
                 <h3 className={`font-bold text-lg mb-2 ${textPrimary}`}>{item.item}</h3>
                 <p className={`text-sm ${textSecondary}`}>{item.description}</p>
               </motion.div>
@@ -1544,8 +1569,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              🧘 Recovery
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <HeartPulse className="w-4 h-4" /> Recovery
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black mb-6 ${textPrimary}`}>
               Post-Workout Recovery Guide
@@ -1571,7 +1596,7 @@ export default function BeginnerGuide() {
               >
                 <div className="flex items-start justify-between mb-3">
                   <h3 className={`font-bold text-lg flex-1 ${textPrimary}`}>{stretch.name}</h3>
-                  <span className="text-2xl">🧘</span>
+                  <HeartPulse className="w-5 h-5 text-red-500 shrink-0" />
                 </div>
                 <p className={`text-sm mb-4 ${textSecondary}`}>{stretch.description}</p>
                 <div className="space-y-2">
@@ -1602,8 +1627,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              📅 Book Now
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <CalendarDays className="w-4 h-4" /> Book Now
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black ${textPrimary}`}>
               Schedule Your Free Orientation
@@ -1644,10 +1669,17 @@ export default function BeginnerGuide() {
                       What You Get
                     </h3>
                     <ul className={`space-y-1 text-sm ${textSecondary}`}>
-                      <li>✓ Gym facility tour</li>
-                      <li>✓ Equipment introduction</li>
-                      <li>✓ Fitness assessment</li>
-                      <li>✓ Personalized plan overview</li>
+                      {[
+                        "Gym facility tour",
+                        "Equipment introduction",
+                        "Fitness assessment",
+                        "Personalized plan overview",
+                      ].map((item) => (
+                        <li key={item} className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-red-500 shrink-0" />
+                          {item}
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -1789,10 +1821,10 @@ export default function BeginnerGuide() {
                   onClick={handleBookOrientation}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-3 px-4 rounded-lg bg-green-600 text-white font-bold uppercase tracking-widest hover:bg-green-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-green-600/30"
+                  className="w-full py-3 px-4 rounded-lg bg-red-600 text-white font-bold uppercase tracking-widest hover:bg-red-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-red-600/30"
                 >
                   <Send className="w-5 h-5" />
-                  📱 Send via WhatsApp
+                  Send via WhatsApp
                 </motion.button>
               </div>
             </div>
@@ -1811,8 +1843,8 @@ export default function BeginnerGuide() {
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <p className="text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
-              ❓ Questions
+            <p className="flex items-center justify-center gap-2 text-red-500 font-bold uppercase tracking-widest text-sm mb-3">
+              <HelpCircle className="w-4 h-4" /> Questions
             </p>
             <h2 className={`text-4xl sm:text-5xl font-black ${textPrimary}`}>
               Frequently Asked Questions
@@ -1936,7 +1968,9 @@ export default function BeginnerGuide() {
           >
             <p>&copy; 2026 Strong Arm Fitness Centre. All rights reserved.</p>
             <p className="mt-3 text-xs">
-              Made with ❤️ by{" "}
+              Made with{" "}
+              <Heart className="w-3 h-3 inline-block align-text-bottom fill-red-500 text-red-500" />{" "}
+              by{" "}
               <a
                 href="https://github.com/Zai14"
                 target="_blank"

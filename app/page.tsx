@@ -30,6 +30,11 @@ import {
   ChevronDown,
   Zap,
   MessageCircle,
+  CalendarDays,
+  HelpCircle,
+  Sparkles,
+  Clock,
+  type LucideIcon,
 } from "lucide-react";
 
 /* Simple X (Twitter) SVG icon to replace deprecated lucide-react Twitter icon */
@@ -57,7 +62,7 @@ interface WhatsAppMessage {
   id: string;
   label: string;
   message: string;
-  emoji: string;
+  Icon: LucideIcon;
 }
 
 const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
@@ -65,31 +70,31 @@ const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
     id: "trial",
     label: "Free Trial",
     message: "Hi! I'm interested in starting my free trial membership at Strong Arm.",
-    emoji: "⭐",
+    Icon: Star,
   },
   {
     id: "membership",
     label: "Membership Info",
     message: "Can you tell me more about your membership plans and pricing?",
-    emoji: "💪",
+    Icon: Dumbbell,
   },
   {
     id: "trainer",
     label: "Personal Trainer",
     message: "I'd like to know about personal training services and availability.",
-    emoji: "🏋️",
+    Icon: Users,
   },
   {
     id: "classes",
     label: "Class Schedule",
     message: "What are the available fitness classes and their timings?",
-    emoji: "📅",
+    Icon: CalendarDays,
   },
   {
     id: "general",
     label: "General Query",
     message: "Hi! I have a question about Strong Arm Fitness Centre.",
-    emoji: "❓",
+    Icon: HelpCircle,
   },
 ];
 
@@ -112,7 +117,7 @@ function WhatsAppWidget({ isDark }: { isDark: boolean }) {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.4 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-8 right-8 z-40 p-4 rounded-full shadow-2xl transition-all bg-green-500 hover:bg-green-600 text-white"
+        className="fixed bottom-8 right-8 z-40 p-4 rounded-full shadow-2xl transition-all bg-red-600 hover:bg-red-500 text-white"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Open WhatsApp chat"
@@ -145,11 +150,12 @@ function WhatsAppWidget({ isDark }: { isDark: boolean }) {
               }`}
             >
               <p
-                className={`font-bold text-sm ${
+                className={`flex items-center gap-2 font-bold text-sm ${
                   isDark ? "text-white" : "text-gray-900"
                 }`}
               >
-                💬 How can we help?
+                <MessageCircle className="w-4 h-4 text-red-500" />
+                How can we help?
               </p>
               <p
                 className={`text-xs ${isDark ? "text-white/60" : "text-gray-500"}`}
@@ -168,12 +174,12 @@ function WhatsAppWidget({ isDark }: { isDark: boolean }) {
                   whileTap={{ scale: 0.97 }}
                   className={`w-full text-left p-3 rounded-lg transition-all ${
                     isDark
-                      ? "bg-white/5 hover:bg-green-500/20 border border-white/5 hover:border-green-500/30"
-                      : "bg-gray-50 hover:bg-green-50 border border-gray-200 hover:border-green-300"
+                      ? "bg-white/5 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30"
+                      : "bg-gray-50 hover:bg-red-50 border border-gray-200 hover:border-red-300"
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="text-lg mt-0.5">{msg.emoji}</span>
+                    <msg.Icon className="w-5 h-5 mt-0.5 text-red-500 shrink-0" />
                     <div className="flex-1">
                       <p
                         className={`font-semibold text-sm ${
@@ -201,8 +207,9 @@ function WhatsAppWidget({ isDark }: { isDark: boolean }) {
                 isDark ? "border-white/10 text-white/50" : "border-gray-200 text-gray-400"
               }`}
             >
-              <p>
-                📞 Or call directly: <span className="font-semibold">7006324503</span>
+              <p className="flex items-center justify-center gap-1.5">
+                <Phone className="w-3 h-3" /> Or call directly:{" "}
+                <span className="font-semibold">7006324503</span>
               </p>
             </div>
           </motion.div>
@@ -358,8 +365,8 @@ const PLANS: Plan[] = [
     gst: "Best Value",
     desc: "Kickstart your fitness",
     hasTrial: false,
-    accentColor: "#f97316",
-    gradient: "from-orange-500 to-orange-600",
+    accentColor: "#ef4444",
+    gradient: "from-red-500 to-red-700",
     monthlyPrice: "₹2,400",
     whatsappMessage: "Hi! I'm interested in the Quarterly Pack (₹2,400) at Strong Arm Fitness Centre.",
     features: [
@@ -376,8 +383,8 @@ const PLANS: Plan[] = [
     gst: "With Cardio Zone",
     desc: "All features + premium cardio",
     hasTrial: false,
-    accentColor: "#ea580c",
-    gradient: "from-orange-600 to-orange-700",
+    accentColor: "#dc2626",
+    gradient: "from-red-600 to-red-800",
     monthlyPrice: "₹3,900",
     whatsappMessage: "Hi! I'm interested in the Quarterly Pack + Cardio (₹3,900) at Strong Arm Fitness Centre.",
     features: [
@@ -396,8 +403,8 @@ const PLANS: Plan[] = [
     desc: "Build momentum steadily",
     featured: true,
     hasTrial: true,
-    accentColor: "#22c55e",
-    gradient: "from-green-500 to-green-600",
+    accentColor: "#ef4444",
+    gradient: "from-red-500 to-red-600",
     monthlyPrice: "₹4,800",
     whatsappMessage: "Hi! I'm interested in the Semi-Annual Plan (₹4,800) at Strong Arm Fitness Centre.",
     features: [
@@ -417,8 +424,8 @@ const PLANS: Plan[] = [
     desc: "Premium access + cardio zone",
     featured: false,
     hasTrial: false,
-    accentColor: "#16a34a",
-    gradient: "from-green-600 to-green-700",
+    accentColor: "#dc2626",
+    gradient: "from-red-600 to-red-700",
     monthlyPrice: "₹7,300",
     whatsappMessage: "Hi! I'm interested in the Semi-Annual Plan + Cardio (₹7,300) at Strong Arm Fitness Centre.",
     features: [
@@ -438,8 +445,8 @@ const PLANS: Plan[] = [
     gst: "Premium Value",
     desc: "Commit to your transformation",
     hasTrial: false,
-    accentColor: "#3b82f6",
-    gradient: "from-blue-500 to-blue-600",
+    accentColor: "#ef4444",
+    gradient: "from-red-400 to-red-600",
     monthlyPrice: "₹9,000",
     whatsappMessage: "Hi! I'm interested in the Annual Membership (₹9,000) at Strong Arm Fitness Centre.",
     features: [
@@ -457,8 +464,8 @@ const PLANS: Plan[] = [
     gst: "Ultimate Package",
     desc: "Complete fitness transformation",
     hasTrial: false,
-    accentColor: "#1d4ed8",
-    gradient: "from-blue-600 to-blue-700",
+    accentColor: "#dc2626",
+    gradient: "from-red-500 to-red-700",
     monthlyPrice: "₹14,000",
     whatsappMessage: "Hi! I'm interested in the Annual Membership + Cardio (₹14,000) at Strong Arm Fitness Centre.",
     features: [
@@ -551,12 +558,12 @@ const HEALTH_BENEFITS = [
 
 const GYM_HOURS = [
   { day: "Sunday", hours: "Closed", color: "text-gray-400" },
-  { day: "Monday", hours: "6:00 AM - 8:00 PM", color: "text-green-500" },
-  { day: "Tuesday", hours: "6:00 AM - 8:00 PM", color: "text-green-500" },
-  { day: "Wednesday", hours: "6:00 AM - 8:00 PM", color: "text-green-500" },
-  { day: "Thursday", hours: "6:00 AM - 8:00 PM", color: "text-green-500" },
-  { day: "Friday", hours: "6:00 AM - 8:00 PM", color: "text-green-500" },
-  { day: "Saturday", hours: "6:00 AM - 8:00 PM", color: "text-green-500" },
+  { day: "Monday", hours: "Fajr - 10:00 PM", color: "text-red-400" },
+  { day: "Tuesday", hours: "Fajr - 10:00 PM", color: "text-red-400" },
+  { day: "Wednesday", hours: "Fajr - 10:00 PM", color: "text-red-400" },
+  { day: "Thursday", hours: "Fajr - 10:00 PM", color: "text-red-400" },
+  { day: "Friday", hours: "Fajr - 10:00 PM", color: "text-red-400" },
+  { day: "Saturday", hours: "Fajr - 10:00 PM", color: "text-red-400" },
 ];
 
 const TESTIMONIALS = [
@@ -564,7 +571,7 @@ const TESTIMONIALS = [
     name: "Mohd Arslan",
     role: "Business Professional",
     avatar: "RK",
-    color: "from-red-500 to-orange-600",
+    color: "from-red-500 to-red-700",
     quote:
       "Strong Arm has completely transformed my fitness journey. The trainers are incredibly knowledgeable and the community is so supportive. I've lost 15 kg in 6 months!",
     rating: 5,
@@ -573,7 +580,7 @@ const TESTIMONIALS = [
     name: "Zeeshan",
     role: "Fitness Enthusiast",
     avatar: "PS",
-    color: "from-pink-500 to-red-600",
+    color: "from-red-400 to-red-600",
     quote:
       "The variety of classes at Strong Arm is amazing. From yoga to HIIT, there's something for everyone. The facilities are top-notch and the staff is always helpful.",
     rating: 5,
@@ -582,7 +589,7 @@ const TESTIMONIALS = [
     name: "Ahmed Hassan",
     role: "Athlete",
     avatar: "AH",
-    color: "from-blue-500 to-cyan-600",
+    color: "from-red-600 to-red-800",
     quote:
       "As someone serious about fitness, Strong Arm is my go-to gym. The equipment, trainers, and overall atmosphere push me to give my best every single day.",
     rating: 5,
@@ -591,7 +598,7 @@ const TESTIMONIALS = [
     name: "Neha Malik",
     role: "Working Mother",
     avatar: "NM",
-    color: "from-purple-500 to-pink-600",
+    color: "from-red-500 to-red-600",
     quote:
       "Strong Arm's flexible timings and premium facilities make it easy to balance fitness with my busy schedule. The nutrition guidance has been a game-changer for me.",
     rating: 5,
@@ -755,7 +762,7 @@ export default function StrongArmGym() {
           </div>
         </div>
 
-        {/* Mobile dropdown */}
+       {/* Mobile dropdown */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -778,10 +785,25 @@ export default function StrongArmGym() {
                 </motion.button>
                 <motion.button
                   whileHover={{ x: 4 }}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    document
+                      .getElementById("about")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                    setMobileMenuOpen(false);
+                  }}
                   className={`block w-full text-left px-4 py-3 rounded-xl transition-all font-semibold ${navText}`}
                 >
                   About
+                </motion.button>
+                <motion.button
+                  whileHover={{ x: 4 }}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.location.href = "/beginners-guide";
+                  }}
+                  className={`block w-full text-left px-4 py-3 rounded-xl transition-all font-semibold ${navText}`}
+                >
+                  Beginner&apos;s Guide
                 </motion.button>
                 <motion.button
                   whileHover={{ x: 4 }}
@@ -873,7 +895,7 @@ export default function StrongArmGym() {
               {typedHeroDescription || heroDescription}
             </motion.p>
             <motion.p
-              className="text-base sm:text-lg md:text-xl bg-gradient-to-r from-red-400 via-red-300 to-amber-300 bg-clip-text text-transparent mb-10 leading-relaxed max-w-[700px] mx-auto font-black tracking-wide"
+              className="flex items-center justify-center gap-2 text-base sm:text-lg md:text-xl mb-10 leading-relaxed max-w-[700px] mx-auto font-black tracking-wide"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{
@@ -883,7 +905,11 @@ export default function StrongArmGym() {
                 delay: 1.2,
               }}
             >
-              ✨ Rise Early, Rise Strong – Open from Fajr Prayer ✨
+              
+              <span className="bg-gradient-to-r from-red-400 via-red-300 to-red-200 bg-clip-text text-transparent">
+                Rise Early, Rise Strong – Open from Fajr Prayer
+              </span>
+              
             </motion.p>
 
             <motion.button
@@ -1138,8 +1164,9 @@ export default function StrongArmGym() {
                   {benefit.description}
                 </p>
                 <div className={`p-3 rounded-lg ${isDark ? "bg-red-500/20" : "bg-red-100/50"}`}>
-                  <p className="text-sm font-bold text-red-500">
-                    📊 {benefit.impact}
+                  <p className="flex items-center gap-2 text-sm font-bold text-red-500">
+                    <TrendingUp className="w-4 h-4 shrink-0" />
+                    {benefit.impact}
                   </p>
                 </div>
               </motion.div>
@@ -1185,7 +1212,7 @@ export default function StrongArmGym() {
                   {Array.from({ length: t.rating }).map((_, si) => (
                     <Star
                       key={si}
-                      className="w-4 h-4 text-amber-400 fill-amber-400"
+                      className="w-4 h-4 text-red-500 fill-red-500"
                     />
                   ))}
                 </div>
@@ -1300,7 +1327,7 @@ export default function StrongArmGym() {
                       const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
                       window.open(whatsappUrl, "_blank");
                     }}
-                    className={`w-full py-3 rounded-xl font-bold uppercase tracking-wider transition-all mb-8 bg-green-600 text-white hover:bg-green-500 shadow-lg shadow-green-600/30`}
+                    className={`w-full py-3 rounded-xl font-bold uppercase tracking-wider transition-all mb-8 bg-red-600 text-white hover:bg-red-500 shadow-lg shadow-red-600/30`}
                   >
                     Contact
                   </motion.button>
@@ -1399,20 +1426,30 @@ export default function StrongArmGym() {
             </div>
 
             {/* Hours */}
-            <div>
-              <h4 className={`font-bold mb-4 ${textPrimary}`}>Opening Hours</h4>
-              <div className={`space-y-1 text-sm ${textMuted}`}>
-                {GYM_HOURS.map((h, i) => (
-                  <div key={i} className="flex justify-between">
-                    <span className="font-medium">{h.day}</span>
-                    <span className={`${h.color} font-semibold`}>{h.hours}</span>
-                  </div>
-                ))}
-                <p className="text-xs text-amber-500 font-semibold mt-3 pt-3 border-t border-white/10">
-                  ⏰ Opens from Fajr Namaz (Morning Prayers)
-                </p>
-              </div>
-            </div>
+<div>
+  <h4 className={`font-bold mb-4 ${textPrimary}`}>Opening Hours</h4>
+  <div className={`space-y-1 text-sm ${textMuted}`}>
+    {GYM_HOURS.map((h, i) => (
+      <div key={i} className="flex justify-between">
+        <span className="font-medium">{h.day}</span>
+        <span className={`${h.color} font-semibold`}>{h.hours}</span>
+      </div>
+    ))}
+    <div
+      className={`text-xs text-red-400 font-semibold mt-3 pt-3 border-t space-y-1 ${
+        isDark ? "border-white/10" : "border-gray-200"
+      }`}
+    >
+      <p className="flex items-center gap-1.5">
+        <Clock className="w-3.5 h-3.5 shrink-0" />
+        Opens from Fajr Namaz (Morning Prayers)
+      </p>
+      <p className={`pl-5 font-normal ${textMuted}`}>
+        * In winters, closes around 9:30 PM
+      </p>
+    </div>
+  </div>
+</div>
 
             {/* Social */}
             <div>
@@ -1464,7 +1501,9 @@ export default function StrongArmGym() {
           >
             <p>&copy; 2026 Strong Arm Fitness Centre. All rights reserved.</p>
             <p className="mt-3 text-xs">
-              Made with ❤️ by{" "}
+              Made with{" "}
+              <Heart className="w-3 h-3 inline-block align-text-bottom fill-red-500 text-red-500" />{" "}
+              by{" "}
               <a
                 href="https://github.com/Zai14"
                 target="_blank"
