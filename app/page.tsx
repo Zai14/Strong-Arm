@@ -97,9 +97,15 @@ const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
   },
 ];
 
-function WhatsAppWidget({ isDark }: { isDark: boolean }) {
-  const [isOpen, setIsOpen] = useState(false);
-
+function WhatsAppWidget({
+  isDark,
+  isOpen,
+  setIsOpen,
+}: {
+  isDark: boolean;
+  isOpen: boolean;
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}) {
   const handleWhatsAppClick = (message: string) => {
     const phoneNumber = "917006324503";
     const encodedMessage = encodeURIComponent(message);
@@ -653,6 +659,7 @@ export default function StrongArmGym() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollIndicator, setShowScrollIndicator] = useState(true);
+  const [whatsAppOpen, setWhatsAppOpen] = useState(false);
 
   const { scrollY } = useScroll();
   const navOpacity = useTransform(scrollY, [0, 80], [0.85, 0.98]);
@@ -912,6 +919,7 @@ export default function StrongArmGym() {
             </motion.p>
 
             <motion.button
+              onClick={() => setWhatsAppOpen(true)}
               whileHover={{ scale: 1.04, boxShadow: "0 20px 50px rgba(239, 68, 68, 0.4)" }}
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center gap-3 px-10 py-5 border-2 border-red-500 bg-red-600/95 hover:bg-red-500/95 text-white text-lg font-extrabold tracking-widest uppercase transition-all group mx-auto shadow-2xl rounded-full backdrop-blur-md hover:shadow-red-500/30 focus:outline-none focus:ring-2 focus:ring-red-400"
@@ -1521,7 +1529,11 @@ export default function StrongArmGym() {
       </footer>
 
       {/* ── WhatsApp Widget ── */}
-      <WhatsAppWidget isDark={isDark} />
+      <WhatsAppWidget
+        isDark={isDark}
+        isOpen={whatsAppOpen}
+        setIsOpen={setWhatsAppOpen}
+      />
     </div>
   );
 }
