@@ -32,7 +32,6 @@ import {
   MessageCircle,
   CalendarDays,
   HelpCircle,
-  Sparkles,
   Clock,
   type LucideIcon,
 } from "lucide-react";
